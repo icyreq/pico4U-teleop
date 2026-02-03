@@ -1,0 +1,135 @@
+# =========================================
+# 通用音视频文件
+# 避免上传大型媒体文件
+# =========================================
+*.mp3
+*.wav
+*.aiff
+*.aac
+*.ogg
+*.wma
+*.flac
+*.m4a
+
+*.mp4
+*.mov
+*.avi
+*.wmv
+*.mkv
+*.flv
+*.webm
+*.mpeg
+*.mpg
+
+# =========================================
+# 3D 模型和资产
+# 忽略常见的3D模型、场景和交换格式文件
+# =========================================
+*.fbx
+*.obj
+*.blend
+*.max
+*.3ds
+*.dae
+*.stl
+*.gltf
+*.glb
+
+# =========================================
+# 2D 资产和贴图
+# 忽略常见的图像源文件和纹理文件
+# 如果您的项目直接使用这些源文件，请勿忽略它们
+# =========================================
+*.psd
+*.ai
+*.xcf
+*.kra
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tga
+*.tiff
+*.svg
+
+# =========================================
+# Python 相关
+# 忽略Python缓存、编译文件和虚拟环境
+# =========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 虚拟环境
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# 发行和打包
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# =========================================
+# 构建和日志文件
+# 忽略通用的构建输出、日志和临时文件
+# =========================================
+build/
+dist/
+out/
+*.log
+*.log.*
+
+# =========================================
+# 编辑器和IDE特定文件
+# 忽略各种编辑器和IDE生成的配置文件
+# =========================================
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/
+
+# JetBrains (PyCharm, WebStorm, etc.)
+.idea/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Atom
+.atom/
+
+# =========================================
+# 操作系统生成的文件
+# =========================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="arx_x5_geometric">
+    <!-- 材质定义 -->
+    <material name="grey">
+        <color rgba="0.7 0.7 0.7 1.0"/>
+    </material>
+    <material name="white">
+        <color rgba="1.0 1.0 1.0 1.0"/>
+    </material>
+
+    <!-- Base Link -->
+    <link name="base_link">
+        <visual>
+            <origin xyz="0 0 0.03" rpy="0 0 0"/>
+            <geometry>
+                <!-- 用圆柱体代替底座 -->
+                <cylinder radius="0.05" length="0.06"/>
+            </geometry>
+            <material name="grey"/>
+        </visual>
+    </link>
+
+    <!-- Joint 1 -->
+    <joint name="joint1" type="revolute">
+        <origin xyz="0 0 0.0603" rpy="0 0 0"/>
+        <parent link="base_link"/>
+        <child link="link1"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-6.28" upper="6.28" effort="100" velocity="1000"/>
+    </joint>
+
+    <!-- Link 1 -->
+    <link name="link1">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.04" length="0.05"/>
+            </geometry>
+            <material name="white"/>
+        </visual>
+    </link>
+
+    <!-- Joint 2 -->
+    <joint name="joint2" type="revolute">
+        <origin xyz="0.02 0 0.0402" rpy="0 0 0"/>
+        <parent link="link1"/>
+        <child link="link2"/>
+        <axis xyz="0 1 0"/>
+        <limit lower="-3.14" upper="3.14" effort="100" velocity="1000"/>
+    </joint>
+
+    <!-- Link 2 (大臂) -->
+    <link name="link2">
+        <visual>
+            <!-- 根据 Joint3 的位置 (-0.264) 调整圆柱体长度和中心 -->
+            <origin xyz="-0.132 0 0" rpy="0 1.5708 0"/>
+            <geometry>
+                <cylinder radius="0.035" length="0.264"/>
+            </geometry>
+            <material name="grey"/>
+        </visual>
+    </link>
+
+    <!-- Joint 3 -->
+    <joint name="joint3" type="revolute">
+        <origin xyz="-0.264 0 0" rpy="-3.1416 0 0"/>
+        <parent link="link2"/>
+        <child link="link3"/>
+        <axis xyz="0 1 0"/>
+        <limit lower="-3.14" upper="3.14" effort="100" velocity="1000"/>
+    </joint>
+
+    <!-- Link 3 (小臂) -->
+    <link name="link3">
+        <visual>
+            <!-- 根据 Joint4 的位置 (0.245) 调整 -->
+            <origin xyz="0.1225 0 0" rpy="0 1.5708 0"/>
+            <geometry>
+                <cylinder radius="0.03" length="0.245"/>
+            </geometry>
+            <material name="white"/>
+        </visual>
+    </link>
+
+    <!-- Joint 4 -->
+    <joint name="joint4" type="revolute">
+        <origin xyz="0.245 0 -0.056" rpy="0 0 0"/>
+        <parent link="link3"/>
+        <child link="link4"/>
+        <axis xyz="0 1 0"/>
+        <limit lower="-6.28" upper="6.28" effort="100" velocity="1000"/>
+    </joint>
+
+    <!-- Link 4 -->
+    <link name="link4">
+        <visual>
+            <origin xyz="0.03 0 0" rpy="0 1.5708 0"/>
+            <geometry>
+                <cylinder radius="0.025" length="0.06"/>
+            </geometry>
+            <material name="grey"/>
+        </visual>
+    </link>
+
+    <!-- Joint 5 -->
+    <joint name="joint5" type="revolute">
+        <origin xyz="0.06575 -0.001 -0.0825" rpy="0 0 0"/>
+        <parent link="link4"/>
+        <child link="link5"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-6.28" upper="6.28" effort="100" velocity="1000"/>
+    </joint>
+
+    <!-- Link 5 -->
+    <link name="link5">
+        <visual>
+            <origin xyz="0 0 0.04" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.025" length="0.08"/>
+            </geometry>
+            <material name="white"/>
+        </visual>
+    </link>
+
+    <!-- Joint 6 -->
+    <joint name="joint6" type="revolute">
+        <origin xyz="0.02845 0 0.0825" rpy="-3.1416 0 0"/>
+        <parent link="link5"/>
+        <child link="link6"/>
+        <axis xyz="1 0 0"/>
+        <limit lower="-6.28" upper="6.28" effort="100" velocity="1000"/>
+    </joint>
+
+    <!-- Link 6 (End Effector) -->
+    <link name="link6">
+        <visual>
+            <origin xyz="0 0 0.01" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.05 0.03 0.02"/>
+            </geometry>
+            <material name="grey"/>
+        </visual>
+    </link>
+</robot>
